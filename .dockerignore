@@ -1,0 +1,14 @@
+frontend/
+node_modules/
+.git/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+.idea/
+.vscode/
+training_status.log
