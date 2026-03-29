@@ -40,7 +40,7 @@ async def lifespan_handler(application: FastAPI):
 # ─── App Configuration ───
 
 lung_api = FastAPI(
-    title="Lung Disease Prediction API",
+    title="LungScan Diagnostic API",
     description=(
         "AI-powered chest X-ray analysis system. Upload a lung X-ray image "
         "and receive a disease classification (Pneumonia, Tuberculosis, COVID-19, "

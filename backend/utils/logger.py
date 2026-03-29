@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 _DEFAULT_LOG_PATH = "prediction_audit_log.csv"
 
 # Column headers for the audit CSV
-_CSV_COLUMNS = ["timestamp", "user_id", "disease", "confidence", "status"]
+_CSV_COLUMNS = ["timestamp", "user_id", "disease", "confidence", "status", "heatmap", "report"]
 
 # Thread lock to prevent concurrent write collisions
 _write_lock = threading.Lock()
@@ -36,6 +36,8 @@ def record_prediction(
     disease: str,
     confidence: float,
     status: str,
+    heatmap: str = "",
+    report: str = "",
     log_path: str = _DEFAULT_LOG_PATH,
 ) -> None:
     """
@@ -45,6 +47,8 @@ def record_prediction(
         disease:    Predicted disease label.
         confidence: Model confidence score (0.0 – 1.0).
         status:     "CONFIDENT" or "UNCERTAIN".
+        heatmap:    URL to the generated heatmap.
+        report:     URL to the generated PDF report.
         log_path:   Path to the CSV file (default: prediction_audit_log.csv).
     """
     with _write_lock:
@@ -59,6 +63,8 @@ def record_prediction(
             "disease": disease,
             "confidence": confidence,
             "status": status,
+            "heatmap": heatmap,
+            "report": report,
         }
 
         with open(log_path, mode="a", newline="", encoding="utf-8") as csv_file:

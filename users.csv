@@ -2,3 +2,6 @@ email,hashed_password,full_name
 verify@lungai.med,$2b$12$uDJnKfW7ub3syQh/qX.kN.VE3LqF22aXgA2DoWyV5usptrhjpu91q,Doctor Verify
 yash@gmail.com,$2b$12$1w4V6tu0XZ2q0gSBCfKo/.Bcs3WGREhetx4.ZysavMZ0AS/vV/YVO,yash
 yas@gmail.com,$2b$12$J0NYnLJMEXDLz8/LZoKlQ.IRnrV8vfADE83NF8X3fiutKiA7X6aXG,yas
+testuser@example.com,$2b$12$nX7zlSBUT/tQlRM.SMGMrOYJMEMwCHgrrDwUkfLNDJaw/aZJqhXkC,Test User
+test@test.com,$2b$12$WKkFWWsDXyooF5vvGwTV8eMjR7TxymyE8IckoTEwMa.O.ztcEvj3K,Test User
+doctor1@test.com,$2b$12$WeTl3PsYbZd3c470IrsnxOc16bjT.WnokORx2bC4GFA1uraaUW04W,Doctor One

@@ -1,5 +1,5 @@
 ---
-title: LungAI Backend
+title: LungScan Backend
 emoji: 🫁
 colorFrom: blue
 colorTo: indigo
@@ -11,7 +11,7 @@ pinned: false
 
 # Lung Disease Prediction API
 
-This is the backend API for the LungAI diagnostic system. It uses a ResNet50 model to classify lung X-ray images.
+This is the backend API for the LungScan diagnostic system. It uses a ResNet50 model to classify lung X-ray images.
 
 ## Deployment Details
 - **SDK**: Docker

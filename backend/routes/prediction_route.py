@@ -165,8 +165,15 @@ async def handle_prediction(
         print(f"Error generating PDF report: {e}")
         report_url = "/reports/fallback.pdf"
 
-    # ── 7. Audit Logging ──
-    record_prediction(user_id=current_user["sub"], disease=disease, confidence=confidence, status=status)
+    # ─── 7. Audit Logging ───
+    record_prediction(
+        user_id=current_user["sub"], 
+        disease=disease, 
+        confidence=confidence, 
+        status=status,
+        heatmap=heatmap_url,
+        report=report_url
+    )
 
     # ── 8. Return Contract ──
     return PredictionResponse(
