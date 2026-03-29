@@ -12,8 +12,10 @@ import os
 import csv
 from typing import List, Dict, Any
 
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
+from backend.utils.auth_utils import decode_access_token
 
 from backend.services.prediction_service import classify_xray
 from backend.models.model_loader import load_classifier
@@ -74,6 +76,16 @@ class ReportRequest(BaseModel):
     clinical_notes: str
 
 
+# ─── Security Dependency ─── #
+security = HTTPBearer()
+
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    token = credentials.credentials
+    payload = decode_access_token(token)
+    if not payload:
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+    return payload
+
 # ─── Router ─── #
 
 prediction_router = APIRouter(tags=["Prediction"])
@@ -86,7 +98,10 @@ prediction_router = APIRouter(tags=["Prediction"])
         500: {"model": ErrorResponse},
     },
 )
-async def handle_prediction(file: UploadFile = File(...)):
+async def handle_prediction(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user)
+):
     """
     Process an uploaded chest X-ray and orchestrate the diagnosis workflow.
     """
@@ -151,7 +166,7 @@ async def handle_prediction(file: UploadFile = File(...)):
         report_url = "/reports/fallback.pdf"
 
     # ── 7. Audit Logging ──
-    record_prediction(disease=disease, confidence=confidence, status=status)
+    record_prediction(user_id=current_user["sub"], disease=disease, confidence=confidence, status=status)
 
     # ── 8. Return Contract ──
     return PredictionResponse(
@@ -168,17 +183,23 @@ async def handle_prediction(file: UploadFile = File(...)):
     )
 
 @prediction_router.get("/history", response_model=List[Dict[str, str]])
-async def get_history():
+async def get_history(current_user: dict = Depends(get_current_user)):
     try:
+        user_email = current_user["sub"]
+        user_history = []
         with open("prediction_audit_log.csv", "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
-            return list(reversed(list(reader)))
+            for row in reader:
+                if row.get("user_id") == user_email:
+                    user_history.append(row)
+        return list(reversed(user_history))
     except Exception:
         return []
 
 @prediction_router.get("/analytics")
-async def get_analytics():
+async def get_analytics(current_user: dict = Depends(get_current_user)):
     try:
+        user_email = current_user["sub"]
         stats: Dict[str, Any] = {
             "total_scans": 0,
             "confident": 0,
@@ -188,6 +209,9 @@ async def get_analytics():
         with open("prediction_audit_log.csv", "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
+                if row.get("user_id") != user_email:
+                    continue
+                
                 stats["total_scans"] += 1
                 
                 # Confidence

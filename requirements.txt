@@ -16,3 +16,8 @@ opencv-python>=4.8.0
 
 # Module 5: PDF Reporting
 reportlab>=4.0.0
+
+# Module 6: Authentication & Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.9

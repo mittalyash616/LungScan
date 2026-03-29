@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from backend.routes.prediction_route import prediction_router
+from backend.routes.auth_route import auth_router
 from backend.models.model_loader import load_classifier
 from backend.services.gradcam_service import HEATMAP_OUTPUT_DIR
 from backend.services.report_service import REPORT_OUTPUT_DIR
@@ -64,6 +65,7 @@ lung_api.add_middleware(
 
 
 # ─── Mount routers ───
+lung_api.include_router(auth_router)
 lung_api.include_router(prediction_router)
 
 # ─── Static files: serve generated heatmap images and PDF reports ───

@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 _DEFAULT_LOG_PATH = "prediction_audit_log.csv"
 
 # Column headers for the audit CSV
-_CSV_COLUMNS = ["timestamp", "disease", "confidence", "status"]
+_CSV_COLUMNS = ["timestamp", "user_id", "disease", "confidence", "status"]
 
 # Thread lock to prevent concurrent write collisions
 _write_lock = threading.Lock()
@@ -32,6 +32,7 @@ def _ensure_log_file_exists(log_path: str) -> None:
 
 
 def record_prediction(
+    user_id: str,
     disease: str,
     confidence: float,
     status: str,
@@ -54,6 +55,7 @@ def record_prediction(
 
         row = {
             "timestamp": utc_now,
+            "user_id": user_id,
             "disease": disease,
             "confidence": confidence,
             "status": status,
