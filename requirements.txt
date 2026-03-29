@@ -10,6 +10,7 @@ fastapi>=0.110.0
 uvicorn[standard]>=0.27.0
 python-multipart>=0.0.9
 pydantic>=2.0.0
+email-validator>=2.0.0
 
 # Module 3: Grad-CAM Explainability
 opencv-python>=4.8.0
